@@ -1,0 +1,169 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Sessions (runtime)
+sessions/*
+!sessions/.gitkeep
+
+# State files (runtime)
+pool-requests/state/*
+!pool-requests/state/.gitkeep
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Project specific (user code)
+project/*
+!project/.gitkeep
+!project/README.md
+
+# Redis
+dump.rdb
+
+# Node / Frontend build
+node_modules/
+web/frontend/dist/
+web/frontend/dist.build/
+
+# Temp
+*.tmp
+*.temp
+.cache/
+
+# Config locale (créé par 900)
+project-config.md
+
+# Config panel locale (overrides agent panel types)
+web/panel-config.json
+
+# Checksum local (généré à la main — voir patch/README.md / SETUP-CLIENT.md)
+file.md5
+
+# Pipeline output (project-specific)
+pipeline/
+
+# Project-specific test subdirs
+tests/messaging/
+tests/mail/
+
+# Pool requests runtime (garder la structure vide)
+pool-requests/pending/*
+pool-requests/assigned/*
+pool-requests/done/*
+pool-requests/specs/*
+pool-requests/tests/*
+!pool-requests/*/.gitkeep
+# Profils CLI (login/<profil>/) : credentials et état local du CLI.
+# Liste BLANCHE — seuls settings.json (règles deny et hooks de référence) et
+# les .gitkeep déjà suivis sont versionnés. L'ancienne règle ré-incluait
+# « login/claudeXY/** » en entier puis ré-ignorait une liste de sous-dossiers :
+# tout nouveau fichier runtime du CLI (paste-cache, plugins/synced,
+# policy-limits, remote-settings, historique de prompts…) restait indexable
+# et partait dans le premier « git add -A ». Il est maintenant ignoré d'office.
+login/*
+!login/.gitkeep
+!login/*/
+login/*/*
+!login/*/settings.json
+
+web/backend/.pytest_cache/
+web/backend/venv/
+
+# Safe-delete archive
+removed/
+
+# Bench V3 — mesures locales (le rapport final se commit à la main)
+bench/results/*
+!bench/results/.gitkeep
+
+# Uploads runtime (destination /api/upload)
+uploads/
+
+# Keepalive runtime (sweep 12h : états logins, usage, horodatage)
+keepalive/
+
+# Secrets (real passwords — never commit). Où qu'il soit posé : d'anciens
+# guides faisaient copier le fichier dans scripts/, qui n'était pas ignoré.
+setup/secrets.cfg
+secrets.cfg
+.env
+.env.*
+!web/frontend/.env.development
+!.env.example
+
+# Claude Code session history
+history.txt
+
+# Runtime local des profils Claude (jamais versionné)
+login/*/.claude.json
+login/*/backups/*
+!login/*/backups/.gitkeep
+login/*/cache/*
+!login/*/cache/.gitkeep
+
+# Credentials et état runtime des profils — JAMAIS versionnés, même sous les
+# répertoires re-inclus plus haut (dernier motif gagnant). C'est par ce trou
+# que des tokens OAuth réels sont entrés dans une branche patch (2026-07-28).
+login/*/.credentials.json
+login/*/auth.json
+login/*/file-history/*
+!login/*/file-history/.gitkeep
+login/*/projects/*
+!login/*/projects/.gitkeep
+login/*/sessions/*
+!login/*/sessions/.gitkeep
+login/*/shell-snapshots/*
+!login/*/shell-snapshots/.gitkeep
+login/*/tasks/*
+!login/*/tasks/.gitkeep
+login/*/todos/*
+login/*/statsig/*
+!login/*/statsig/.gitkeep
+login/*/session-env/*
+!login/*/session-env/.gitkeep
+login/*/debug/*
+!login/*/debug/.gitkeep
+
+# Mémoires de reprise locales — état machine, jamais dans le repo
+gre-*.txt
+
+# Runtime hub — history de l'agent 000
+prompts/000-hub-master/000.history
+
+# Session CLI sauvegardée à l'arrêt (agent.sh stop) — état machine : profil,
+# moteur et identifiant de session locaux. Jamais versionnée ni envoyée au hub.
+prompts/*.session
+prompts/**/*.session
+
+# Réglages tmux du dashboard — état machine (géométrie du terminal de
+# l'opérateur, scrollback, auto down scroll). Écrits par
+# POST /api/config/tmux-size, relus par agent.sh et infra.sh. Jamais versionnés :
+# la bonne valeur dépend de l'écran devant lequel on est, pas du dépôt.
+prompts/tmux.width
+prompts/tmux.height
+prompts/tmux.history
+prompts/tmux.autoscroll
+# Filtre d'affichage de l'historique des prompts (user/agent/both), écrit par
+# POST /api/config/history-view. Réglage d'opérateur, jamais versionné.
+prompts/history.view
