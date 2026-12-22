@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.log
+# Fichiers d'environnement locaux : jamais dans le dépôt (le flux de release
+# fait « git add -A »). .env.development, déjà suivi, reste suivi.
+.env
+.env.*
+!.env.development
+!.env.example
